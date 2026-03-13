@@ -1,7 +1,7 @@
-import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
 import { Unit } from '../models/unit.model';
-import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class UnitService {
@@ -9,7 +9,13 @@ export class UnitService {
 
   private readonly baseUrl = '/api/units';
 
-  getUnits(): Observable<Unit[]> {}
-  getUnit(id: number): Observable<Unit> {}
-  updateUnit(id: number, payload: Unit): Observable<Unit> {}
+  getUnits(): Observable<Unit[]> {
+    return of([]);
+  }
+  getUnit(id: number): Observable<Unit> {
+    return of({} as Unit);
+  }
+  updateUnit(id: number, payload: Unit): Observable<Unit> {
+    return of({} as Unit);
+  }
 }
