@@ -1,0 +1,44 @@
+<article class="unit-card">
+  <div class="flex items-start justify-between gap-4">
+    <div class="min-w-0 flex-1">
+      <h3 class="truncate text-base font-semibold text-gray-900">{{ unit.name }}</h3>
+
+      @if (unit.isClean && unit.cleanedBy) {
+        <p class="mt-1 text-sm text-gray-500">
+          Cleaned by <span class="font-medium text-gray-700">{{ unit.cleanedBy }}</span>
+          @if (unit.cleanedAt) {
+            &middot; {{ unit.cleanedAt | date: 'MMM d, y · h:mm a' }}
+          }
+        </p>
+      }
+    </div>
+
+    <span
+      class="inline-flex shrink-0 items-center rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset"
+      [class]="priorityBadgeClass"
+      aria-label="Priority: {{ unit.priority | priorityLabel }}"
+    >
+      {{ unit.priority | priorityLabel }}
+    </span>
+  </div>
+
+  <div class="mt-4 flex justify-end">
+    @if (!unit.isClean) {
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        (click)="markClean.emit()"
+      >
+        Mark Clean
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400"
+        (click)="markDirty.emit()"
+      >
+        Mark Dirty
+      </button>
+    }
+  </div>
+</article>

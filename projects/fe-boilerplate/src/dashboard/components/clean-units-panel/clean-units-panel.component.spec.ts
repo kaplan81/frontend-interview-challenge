@@ -1,0 +1,35 @@
+import { expect } from '@jest/globals';
+import { DebugElement } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MockComponent } from 'ng-mocks';
+
+import { Unit } from '../../../app/app/models/unit.model';
+import { UnitCardComponent } from '../unit-card/unit-card.component';
+import { CleanUnitsPanelComponent } from './clean-units-panel.component';
+
+const unitsMock: Unit[] = [
+  { id: 2, name: 'Room 102', isClean: true, priority: 'low', cleanedBy: 'Alice', cleanedAt: '2025-04-01T09:30:00' },
+];
+
+describe('CleanUnitsPanelComponent', () => {
+  let fixture: ComponentFixture<CleanUnitsPanelComponent>;
+  let component: CleanUnitsPanelComponent;
+  let debugEl: DebugElement;
+  let nativeEl: Element | HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CleanUnitsPanelComponent, MockComponent(UnitCardComponent)],
+    }).compileComponents();
+    fixture = TestBed.createComponent(CleanUnitsPanelComponent);
+    component = fixture.componentInstance;
+    debugEl = fixture.debugElement;
+    nativeEl = debugEl.nativeElement;
+    component.units = unitsMock;
+  });
+
+  it('should match snapshot', () => {
+    fixture.detectChanges();
+    expect(fixture).toMatchSnapshot();
+  });
+});

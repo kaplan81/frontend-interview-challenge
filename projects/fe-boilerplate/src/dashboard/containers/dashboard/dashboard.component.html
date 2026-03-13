@@ -1,5 +1,119 @@
 <div class="dashboard">
-  <div class="dashboard__block">
-    <!-- layout -->
-  </div>
+  <header class="border-b border-gray-200 bg-white shadow-sm">
+    <div class="mx-auto max-w-3xl px-4 py-5 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 class="text-xl font-bold text-gray-900">Housekeeping</h1>
+
+        <div class="relative max-w-sm flex-1">
+          <label class="sr-only" for="search">Search units</label>
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+            <svg
+              class="size-4 text-gray-400"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <input
+            id="search"
+            type="search"
+            class="block w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            placeholder="Search units…"
+            (input)="onSearch($event)"
+          />
+        </div>
+      </div>
+
+      <nav class="mt-4 flex gap-1" aria-label="Dashboard tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          class="relative px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          [class]="activeTab() === 'dirty'
+            ? 'text-indigo-700 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-indigo-600'
+            : 'text-gray-500 hover:text-gray-700'"
+          [attr.aria-selected]="activeTab() === 'dirty'"
+          [attr.tabindex]="activeTab() === 'dirty' ? 0 : -1"
+          (click)="setTab('dirty')"
+        >
+          Dirty
+          <span
+            class="ml-1.5 rounded-full px-2 py-0.5 text-xs font-semibold"
+            [class]="activeTab() === 'dirty' ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500'"
+          >
+            {{ dirtyUnits().length }}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          class="relative px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          [class]="activeTab() === 'clean'
+            ? 'text-indigo-700 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-indigo-600'
+            : 'text-gray-500 hover:text-gray-700'"
+          [attr.aria-selected]="activeTab() === 'clean'"
+          [attr.tabindex]="activeTab() === 'clean' ? 0 : -1"
+          (click)="setTab('clean')"
+        >
+          Cleaned
+          <span
+            class="ml-1.5 rounded-full px-2 py-0.5 text-xs font-semibold"
+            [class]="activeTab() === 'clean' ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500'"
+          >
+            {{ cleanUnits().length }}
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-6 sm:px-6" role="main">
+    @if (isLoading()) {
+      <div class="flex items-center justify-center py-20" role="status" aria-label="Loading units">
+        <svg
+          class="size-8 animate-spin text-indigo-600"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+          />
+        </svg>
+        <span class="sr-only">Loading…</span>
+      </div>
+    } @else if (hasError()) {
+      <div class="rounded-lg border border-red-200 bg-red-50 p-4 text-center" role="alert">
+        <p class="text-sm font-medium text-red-700">Failed to load units. Please refresh the page.</p>
+      </div>
+    } @else {
+      <div role="tabpanel" [attr.aria-label]="activeTab() === 'dirty' ? 'Dirty units' : 'Cleaned units'">
+        @if (activeTab() === 'dirty') {
+          <smp-dirty-units-panel
+            [units]="dirtyUnits()"
+            [sortByUrgency]="sortByUrgency()"
+            (confirmClean)="onConfirmClean($event)"
+            (toggleSort)="onToggleSort()"
+          />
+        } @else {
+          <smp-clean-units-panel
+            [units]="cleanUnits()"
+            (markDirty)="onMarkDirty($event)"
+          />
+        }
+      </div>
+    }
+  </main>
 </div>
