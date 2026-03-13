@@ -55,11 +55,11 @@ The service at `src/app/services/unit.service.ts` provides methods to fetch and 
 
 ### Endpoints
 
-| Method | URL              | Description         |
-| ------ | ---------------- | ------------------- |
-| GET    | `api/units`      | Returns all units   |
-| GET    | `api/units/:id`  | Returns a single unit |
-| PUT    | `api/units/:id`  | Updates a unit      |
+| Method | URL             | Description           |
+| ------ | --------------- | --------------------- |
+| GET    | `api/units`     | Returns all units     |
+| GET    | `api/units/:id` | Returns a single unit |
+| PUT    | `api/units/:id` | Updates a unit        |
 
 ## What We’re Looking For
 
