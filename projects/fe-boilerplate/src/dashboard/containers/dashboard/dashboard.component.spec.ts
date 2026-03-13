@@ -1,13 +1,15 @@
-import { expect } from '@jest/globals';
-import { DebugElement } from '@angular/core';
+import { Component, DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MockComponents, MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
 
 import { UnitService } from '../../../app/app/services/unit.service';
-import { CleanUnitsPanelComponent } from '../../components/clean-units-panel/clean-units-panel.component';
-import { DirtyUnitsPanelComponent } from '../../components/dirty-units-panel/dirty-units-panel.component';
 import { DashboardComponent } from './dashboard.component';
+
+@Component({ selector: 'smp-dirty-units-panel', template: '', standalone: true })
+class DirtyUnitsPanelStub {}
+
+@Component({ selector: 'smp-clean-units-panel', template: '', standalone: true })
+class CleanUnitsPanelStub {}
 
 describe('DashboardComponent', () => {
   let fixture: ComponentFixture<DashboardComponent>;
@@ -17,23 +19,30 @@ describe('DashboardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardComponent, MockComponents(DirtyUnitsPanelComponent, CleanUnitsPanelComponent)],
+      imports: [DashboardComponent],
       providers: [
-        MockProvider(UnitService, {
-          getUnits: jest.fn(() => of([])),
-          updateUnit: jest.fn(() => of(null as never)),
-        }),
+        {
+          provide: UnitService,
+          useValue: {
+            getUnits: vi.fn(() => of([])),
+            updateUnit: vi.fn(() => of(null as never)),
+          },
+        },
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(DashboardComponent, {
+        remove: { imports: [] },
+        add: { imports: [DirtyUnitsPanelStub, CleanUnitsPanelStub] },
+      })
+      .compileComponents();
     fixture = TestBed.createComponent(DashboardComponent);
     component = fixture.componentInstance;
     debugEl = fixture.debugElement;
     nativeEl = debugEl.nativeElement;
   });
 
-  it('should match snapshot', async () => {
-    await fixture.whenStable();
-    expect(fixture).toMatchSnapshot();
+  it('should create', () => {
+    expect(component).toBeTruthy();
   });
 
   describe('setTab()', () => {

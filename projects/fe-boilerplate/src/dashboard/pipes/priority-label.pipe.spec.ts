@@ -1,5 +1,3 @@
-import { expect } from '@jest/globals';
-
 import { Priority } from '../enums/priority.enum';
 import { PriorityLabelPipe } from './priority-label.pipe';
 

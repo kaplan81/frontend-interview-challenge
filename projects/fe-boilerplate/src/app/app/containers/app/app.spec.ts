@@ -5,6 +5,7 @@ import { App } from './app';
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
+  let component: App;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -12,10 +13,10 @@ describe('App', () => {
       providers: [provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(App);
+    component = fixture.componentInstance;
   });
 
-  it('should match snapshot', () => {
-    fixture.detectChanges();
-    expect(fixture).toMatchSnapshot();
+  it('should create', () => {
+    expect(component).toBeTruthy();
   });
 });

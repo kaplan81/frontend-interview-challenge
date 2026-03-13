@@ -1,16 +1,21 @@
-import { expect } from '@jest/globals';
 import { TestBed } from '@angular/core/testing';
-import { MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
 
-import { UnitService } from '../../app/app/services/unit.service';
 import { Unit } from '../../app/app/models/unit.model';
-import { UnitsStateService } from './units-state.service';
+import { UnitService } from '../../app/app/services/unit.service';
 import { CleanFormData } from '../models/clean-form.model';
+import { UnitsStateService } from './units-state.service';
 
 const unitsMock: Unit[] = [
   { id: 1, name: 'Room 101', isClean: false, priority: 'high', cleanedBy: null, cleanedAt: null },
-  { id: 2, name: 'Room 102', isClean: true, priority: 'low', cleanedBy: 'Alice', cleanedAt: '2025-04-01T09:30:00' },
+  {
+    id: 2,
+    name: 'Room 102',
+    isClean: true,
+    priority: 'low',
+    cleanedBy: 'Alice',
+    cleanedAt: '2025-04-01T09:30:00',
+  },
 ];
 
 describe('UnitsStateService', () => {
@@ -20,10 +25,13 @@ describe('UnitsStateService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        MockProvider(UnitService, {
-          getUnits: jest.fn(() => of(unitsMock)),
-          updateUnit: jest.fn(() => of(unitsMock[0])),
-        }),
+        {
+          provide: UnitService,
+          useValue: {
+            getUnits: vi.fn(() => of(unitsMock)),
+            updateUnit: vi.fn(() => of(unitsMock[0])),
+          },
+        },
       ],
     });
     service = TestBed.inject(UnitsStateService);

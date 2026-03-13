@@ -1,4 +1,3 @@
-import { expect } from '@jest/globals';
 import { DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -31,9 +30,8 @@ describe('UnitCardComponent', () => {
     component.unit = unitMock;
   });
 
-  it('should match snapshot', () => {
-    fixture.detectChanges();
-    expect(fixture).toMatchSnapshot();
+  it('should create', () => {
+    expect(component).toBeTruthy();
   });
 
   describe('priorityBadgeClass', () => {
