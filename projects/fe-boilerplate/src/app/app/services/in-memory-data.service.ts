@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { InMemoryDbService } from 'angular-in-memory-web-api';
+import { Unit } from '../models/unit.model';
 
 @Injectable({ providedIn: 'root' })
 export class InMemoryDataService implements InMemoryDbService {
   createDb() {
-    const units: any[] = [
+    const units: Unit[] = [
       {
         id: 1,
         name: 'Room 101',
